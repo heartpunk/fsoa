@@ -1,0 +1,382 @@
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+lean_module(
+    name = "Fsoa.Compiler",
+    src = "Fsoa/Compiler.lean",
+    options = {"weak.linter.concreteInstances": False},
+    module_name = "Fsoa.Compiler",
+    package_name = "fsoa",
+    external = True,
+    transitive_imports = True,
+    worker = True,
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Fsoa.SymbolicRelation",
+        ":Fsoa.Compiler.Construction",
+        ":Fsoa.TransitionMapping",
+        "@ayxg//Ayxg/LTS/QfAbv:Region",
+    ],
+)
+
+lean_module(
+    name = "Fsoa.Compiler.Construction",
+    src = "Fsoa/Compiler/Construction.lean",
+    options = {"weak.linter.concreteInstances": False},
+    module_name = "Fsoa.Compiler.Construction",
+    package_name = "fsoa",
+    external = True,
+    transitive_imports = True,
+    worker = True,
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Fsoa.SymbolicRelation",
+        ":Fsoa.Compiler.ExpressionEquality",
+        "@ayxg//Ayxg/QfAbv:SymbolicLabel",
+    ],
+)
+
+lean_module(
+    name = "Fsoa.Compiler.ExpressionEquality",
+    src = "Fsoa/Compiler/ExpressionEquality.lean",
+    module_name = "Fsoa.Compiler.ExpressionEquality",
+    package_name = "fsoa",
+    external = True,
+    transitive_imports = True,
+    worker = True,
+    visibility = ["//visibility:public"],
+    deps = [
+        "@ayxg//Ayxg/QfAbv:Ast",
+    ],
+)
+
+lean_module(
+    name = "Fsoa.Constraints",
+    src = "Fsoa/Constraints.lean",
+    options = {"weak.linter.concreteInstances": False},
+    module_name = "Fsoa.Constraints",
+    package_name = "fsoa",
+    external = True,
+    transitive_imports = True,
+    worker = True,
+    visibility = ["//visibility:public"],
+    deps = [
+        "@ayxg//Ayxg/QfAbv:Subst",
+    ],
+)
+
+lean_module(
+    name = "Fsoa.EnvProduct",
+    src = "Fsoa/EnvProduct.lean",
+    options = {"weak.linter.concreteInstances": False},
+    module_name = "Fsoa.EnvProduct",
+    package_name = "fsoa",
+    external = True,
+    transitive_imports = True,
+    worker = True,
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Fsoa.Mapping",
+        "@ayxg//Ayxg/QfAbv:Subst",
+    ],
+)
+
+lean_module(
+    name = "Fsoa.Fild.Binding",
+    src = "Fsoa/Fild/Binding.lean",
+    options = {"weak.linter.concreteInstances": False},
+    module_name = "Fsoa.Fild.Binding",
+    package_name = "fsoa",
+    external = True,
+    transitive_imports = True,
+    worker = True,
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Fsoa.Slot",
+        ":Fsoa.Fild.SourceHost",
+        ":Fsoa.Fild.Mapping",
+    ],
+)
+
+lean_module(
+    name = "Fsoa.Fild.GuestControl",
+    src = "Fsoa/Fild/GuestControl.lean",
+    options = {"weak.linter.concreteInstances": False},
+    module_name = "Fsoa.Fild.GuestControl",
+    package_name = "fsoa",
+    external = True,
+    transitive_imports = True,
+    worker = True,
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Fsoa.Slot",
+        ":Fsoa.Fild.Binding",
+    ],
+)
+
+lean_module(
+    name = "Fsoa.Fild.GuestCr8",
+    src = "Fsoa/Fild/GuestCr8.lean",
+    options = {"weak.linter.concreteInstances": False},
+    module_name = "Fsoa.Fild.GuestCr8",
+    package_name = "fsoa",
+    external = True,
+    transitive_imports = True,
+    worker = True,
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Fsoa.Slot",
+        ":Fsoa.Mapping",
+    ],
+)
+
+lean_module(
+    name = "Fsoa.Fild.GuestCr8Binding",
+    src = "Fsoa/Fild/GuestCr8Binding.lean",
+    module_name = "Fsoa.Fild.GuestCr8Binding",
+    package_name = "fsoa",
+    external = True,
+    transitive_imports = True,
+    worker = True,
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Fsoa.Slot",
+        ":Fsoa.Fild.Binding",
+        ":Fsoa.Fild.GuestCr8",
+        ":Fsoa.Fild.GuestMemory",
+    ],
+)
+
+lean_module(
+    name = "Fsoa.Fild.GuestDirect",
+    src = "Fsoa/Fild/GuestDirect.lean",
+    options = {"weak.linter.concreteInstances": False},
+    module_name = "Fsoa.Fild.GuestDirect",
+    package_name = "fsoa",
+    external = True,
+    transitive_imports = True,
+    worker = True,
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Fsoa.Slot",
+        ":Fsoa.Fild.Binding",
+    ],
+)
+
+lean_module(
+    name = "Fsoa.Fild.GuestFlags",
+    src = "Fsoa/Fild/GuestFlags.lean",
+    options = {"weak.linter.concreteInstances": False},
+    module_name = "Fsoa.Fild.GuestFlags",
+    package_name = "fsoa",
+    external = True,
+    transitive_imports = True,
+    worker = True,
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Fsoa.Slot",
+        ":Fsoa.Fild.Binding",
+        ":Fsoa.EnvProduct",
+    ],
+)
+
+lean_module(
+    name = "Fsoa.Fild.GuestMemory",
+    src = "Fsoa/Fild/GuestMemory.lean",
+    module_name = "Fsoa.Fild.GuestMemory",
+    package_name = "fsoa",
+    external = True,
+    transitive_imports = True,
+    worker = True,
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Fsoa.Mapping",
+    ],
+)
+
+lean_module(
+    name = "Fsoa.Fild.GuestPreparation",
+    src = "Fsoa/Fild/GuestPreparation.lean",
+    options = {"weak.linter.concreteInstances": False},
+    module_name = "Fsoa.Fild.GuestPreparation",
+    package_name = "fsoa",
+    external = True,
+    transitive_imports = True,
+    worker = True,
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Fsoa.Fild.GuestState",
+    ],
+)
+
+lean_module(
+    name = "Fsoa.Fild.GuestRegisters",
+    src = "Fsoa/Fild/GuestRegisters.lean",
+    options = {"weak.linter.concreteInstances": False},
+    module_name = "Fsoa.Fild.GuestRegisters",
+    package_name = "fsoa",
+    external = True,
+    transitive_imports = True,
+    worker = True,
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Fsoa.Slot",
+        ":Fsoa.Mapping",
+        ":Fsoa.Fild.Binding",
+    ],
+)
+
+lean_module(
+    name = "Fsoa.Fild.GuestState",
+    src = "Fsoa/Fild/GuestState.lean",
+    options = {"weak.linter.concreteInstances": False},
+    module_name = "Fsoa.Fild.GuestState",
+    package_name = "fsoa",
+    external = True,
+    transitive_imports = True,
+    worker = True,
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Fsoa.Fild.GuestRegisters",
+        ":Fsoa.Fild.GuestDirect",
+        ":Fsoa.Fild.GuestControl",
+        ":Fsoa.Fild.GuestFlags",
+        ":Fsoa.Fild.GuestCr8Binding",
+    ],
+)
+
+lean_module(
+    name = "Fsoa.Fild.Mapping",
+    src = "Fsoa/Fild/Mapping.lean",
+    options = {"weak.linter.concreteInstances": False},
+    module_name = "Fsoa.Fild.Mapping",
+    package_name = "fsoa",
+    external = True,
+    transitive_imports = True,
+    worker = True,
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Fsoa.Mapping",
+        ":Fsoa.Slot",
+    ],
+)
+
+lean_module(
+    name = "Fsoa.Fild.SourceHost",
+    src = "Fsoa/Fild/SourceHost.lean",
+    module_name = "Fsoa.Fild.SourceHost",
+    package_name = "fsoa",
+    external = True,
+    transitive_imports = True,
+    worker = True,
+    visibility = ["//visibility:public"],
+    deps = [
+        "@ayxg//Ayxg/LTS/QfAbv:SymbolicTransitionSystem",
+    ],
+)
+
+lean_module(
+    name = "Fsoa.Fild.SymbolicBinding",
+    src = "Fsoa/Fild/SymbolicBinding.lean",
+    options = {"weak.linter.concreteInstances": False},
+    module_name = "Fsoa.Fild.SymbolicBinding",
+    package_name = "fsoa",
+    external = True,
+    transitive_imports = True,
+    worker = True,
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Fsoa.Fild.SymbolicMemory",
+        ":Fsoa.Fild.GuestPreparation",
+    ],
+)
+
+lean_module(
+    name = "Fsoa.Fild.SymbolicMemory",
+    src = "Fsoa/Fild/SymbolicMemory.lean",
+    options = {"weak.linter.concreteInstances": False},
+    module_name = "Fsoa.Fild.SymbolicMemory",
+    package_name = "fsoa",
+    external = True,
+    transitive_imports = True,
+    worker = True,
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Fsoa.SymbolicRelation",
+        ":Fsoa.Fild.GuestMemory",
+        ":Fsoa.Fild.Binding",
+        "@ayxg//Ayxg/QfAbv:ByteMemory",
+    ],
+)
+
+lean_module(
+    name = "Fsoa.Fild.SymbolicProjection",
+    src = "Fsoa/Fild/SymbolicProjection.lean",
+    options = {"weak.linter.concreteInstances": False},
+    module_name = "Fsoa.Fild.SymbolicProjection",
+    package_name = "fsoa",
+    external = True,
+    transitive_imports = True,
+    worker = True,
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Fsoa.Fild.SymbolicBinding",
+    ],
+)
+
+lean_module(
+    name = "Fsoa.Mapping",
+    src = "Fsoa/Mapping.lean",
+    options = {"weak.linter.concreteInstances": False},
+    module_name = "Fsoa.Mapping",
+    package_name = "fsoa",
+    external = True,
+    transitive_imports = True,
+    worker = True,
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Fsoa.Constraints",
+    ],
+)
+
+lean_module(
+    name = "Fsoa.Slot",
+    src = "Fsoa/Slot.lean",
+    module_name = "Fsoa.Slot",
+    package_name = "fsoa",
+    external = True,
+    transitive_imports = True,
+    worker = True,
+    visibility = ["//visibility:public"],
+    deps = [
+    ],
+)
+
+lean_module(
+    name = "Fsoa.SymbolicRelation",
+    src = "Fsoa/SymbolicRelation.lean",
+    options = {"weak.linter.concreteInstances": False},
+    module_name = "Fsoa.SymbolicRelation",
+    package_name = "fsoa",
+    external = True,
+    transitive_imports = True,
+    worker = True,
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Fsoa.EnvProduct",
+    ],
+)
+
+lean_module(
+    name = "Fsoa.TransitionMapping",
+    src = "Fsoa/TransitionMapping.lean",
+    module_name = "Fsoa.TransitionMapping",
+    package_name = "fsoa",
+    external = True,
+    transitive_imports = True,
+    worker = True,
+    visibility = ["//visibility:public"],
+    deps = [
+        ":Fsoa.Mapping",
+        "@ayxg//Ayxg:WeakBisimulation",
+    ],
+)

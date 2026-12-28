@@ -1,0 +1,948 @@
+[
+  {
+    "file": "trials/fild/Candidate/Utem/evidence/abi-0.jsonl",
+    "budget": 0,
+    "profile": "abi",
+    "contexts": {
+      "0": {
+        "edges": 706,
+        "fallback_targets": 706,
+        "origin": {
+          "nodes": 79902,
+          "literal_update_roots": 1487,
+          "select_dynamic_address": 654,
+          "store_dynamic_address": 551
+        },
+        "residual": {
+          "nodes": 82884,
+          "literal_update_roots": 2193,
+          "select_dynamic_address": 654,
+          "store_dynamic_address": 551
+        }
+      },
+      "1": {
+        "edges": 1,
+        "fallback_targets": 1,
+        "origin": {
+          "nodes": 130,
+          "store_dynamic_address": 8,
+          "literal_update_roots": 1
+        },
+        "residual": {
+          "nodes": 33,
+          "store_literal_address": 8,
+          "literal_update_roots": 90
+        }
+      }
+    },
+    "note": "paired per-edge DAG counts; residual includes tag guard/update"
+  },
+  {
+    "file": "trials/fild/Candidate/Utem/evidence/abi-32.jsonl",
+    "budget": 32,
+    "profile": "abi",
+    "contexts": {
+      "0": {
+        "edges": 706,
+        "fallback_targets": 706,
+        "origin": {
+          "nodes": 79902,
+          "literal_update_roots": 1487,
+          "select_dynamic_address": 654,
+          "store_dynamic_address": 551
+        },
+        "residual": {
+          "nodes": 82891,
+          "literal_update_roots": 2193,
+          "select_dynamic_address": 654,
+          "store_dynamic_address": 551
+        }
+      },
+      "1": {
+        "edges": 1,
+        "fallback_targets": 0,
+        "origin": {
+          "nodes": 130,
+          "store_dynamic_address": 8,
+          "literal_update_roots": 1
+        },
+        "residual": {
+          "nodes": 33,
+          "store_literal_address": 8,
+          "literal_update_roots": 90
+        }
+      },
+      "2": {
+        "edges": 1,
+        "fallback_targets": 0,
+        "origin": {
+          "nodes": 95,
+          "literal_update_roots": 1
+        },
+        "residual": {
+          "nodes": 17,
+          "literal_update_roots": 90
+        }
+      },
+      "3": {
+        "edges": 1,
+        "fallback_targets": 0,
+        "origin": {
+          "nodes": 130,
+          "store_dynamic_address": 8,
+          "literal_update_roots": 1
+        },
+        "residual": {
+          "nodes": 34,
+          "store_literal_address": 8,
+          "literal_update_roots": 90
+        }
+      },
+      "4": {
+        "edges": 1,
+        "fallback_targets": 0,
+        "origin": {
+          "nodes": 130,
+          "store_dynamic_address": 8,
+          "literal_update_roots": 1
+        },
+        "residual": {
+          "nodes": 34,
+          "store_literal_address": 8,
+          "literal_update_roots": 90
+        }
+      },
+      "5": {
+        "edges": 1,
+        "fallback_targets": 0,
+        "origin": {
+          "nodes": 130,
+          "store_dynamic_address": 8,
+          "literal_update_roots": 1
+        },
+        "residual": {
+          "nodes": 34,
+          "store_literal_address": 8,
+          "literal_update_roots": 90
+        }
+      },
+      "6": {
+        "edges": 1,
+        "fallback_targets": 0,
+        "origin": {
+          "nodes": 130,
+          "store_dynamic_address": 8,
+          "literal_update_roots": 1
+        },
+        "residual": {
+          "nodes": 34,
+          "store_literal_address": 8,
+          "literal_update_roots": 90
+        }
+      },
+      "7": {
+        "edges": 1,
+        "fallback_targets": 0,
+        "origin": {
+          "nodes": 130,
+          "store_dynamic_address": 8,
+          "literal_update_roots": 1
+        },
+        "residual": {
+          "nodes": 34,
+          "store_literal_address": 8,
+          "literal_update_roots": 90
+        }
+      },
+      "8": {
+        "edges": 1,
+        "fallback_targets": 0,
+        "origin": {
+          "nodes": 95,
+          "literal_update_roots": 1
+        },
+        "residual": {
+          "nodes": 18,
+          "literal_update_roots": 90
+        }
+      },
+      "9": {
+        "edges": 1,
+        "fallback_targets": 0,
+        "origin": {
+          "nodes": 124,
+          "literal_update_roots": 1
+        },
+        "residual": {
+          "nodes": 18,
+          "literal_update_roots": 90
+        }
+      },
+      "10": {
+        "edges": 1,
+        "fallback_targets": 0,
+        "origin": {
+          "nodes": 101,
+          "select_dynamic_address": 1,
+          "literal_update_roots": 1
+        },
+        "residual": {
+          "nodes": 21,
+          "select_literal_address": 1,
+          "literal_update_roots": 89
+        }
+      },
+      "11": {
+        "edges": 1,
+        "fallback_targets": 0,
+        "origin": {
+          "nodes": 97,
+          "literal_update_roots": 1
+        },
+        "residual": {
+          "nodes": 21,
+          "literal_update_roots": 88
+        }
+      },
+      "12": {
+        "edges": 1,
+        "fallback_targets": 0,
+        "origin": {
+          "nodes": 112,
+          "literal_update_roots": 4
+        },
+        "residual": {
+          "nodes": 40,
+          "literal_update_roots": 85
+        }
+      },
+      "13": {
+        "edges": 1,
+        "fallback_targets": 0,
+        "origin": {
+          "nodes": 103,
+          "store_dynamic_address": 1,
+          "literal_update_roots": 1
+        },
+        "residual": {
+          "nodes": 27,
+          "store_literal_address": 1,
+          "literal_update_roots": 85
+        }
+      },
+      "14": {
+        "edges": 1,
+        "fallback_targets": 0,
+        "origin": {
+          "nodes": 113,
+          "select_dynamic_address": 4,
+          "literal_update_roots": 1
+        },
+        "residual": {
+          "nodes": 34,
+          "select_literal_address": 4,
+          "literal_update_roots": 85
+        }
+      },
+      "15": {
+        "edges": 1,
+        "fallback_targets": 0,
+        "origin": {
+          "nodes": 95,
+          "literal_update_roots": 1
+        },
+        "residual": {
+          "nodes": 23,
+          "literal_update_roots": 84
+        }
+      },
+      "16": {
+        "edges": 1,
+        "fallback_targets": 0,
+        "origin": {
+          "nodes": 97,
+          "literal_update_roots": 1
+        },
+        "residual": {
+          "nodes": 24,
+          "literal_update_roots": 85
+        }
+      },
+      "17": {
+        "edges": 1,
+        "fallback_targets": 0,
+        "origin": {
+          "nodes": 126,
+          "literal_update_roots": 2
+        },
+        "residual": {
+          "nodes": 56,
+          "literal_update_roots": 83
+        }
+      },
+      "18": {
+        "edges": 1,
+        "fallback_targets": 0,
+        "origin": {
+          "nodes": 99,
+          "literal_update_roots": 1
+        },
+        "residual": {
+          "nodes": 30,
+          "literal_update_roots": 82
+        }
+      },
+      "19": {
+        "edges": 1,
+        "fallback_targets": 0,
+        "origin": {
+          "nodes": 104,
+          "literal_update_roots": 5
+        },
+        "residual": {
+          "nodes": 35,
+          "literal_update_roots": 85
+        }
+      },
+      "20": {
+        "edges": 1,
+        "fallback_targets": 0,
+        "origin": {
+          "nodes": 131,
+          "store_dynamic_address": 8,
+          "literal_update_roots": 1
+        },
+        "residual": {
+          "nodes": 43,
+          "store_literal_address": 8,
+          "literal_update_roots": 85
+        }
+      },
+      "21": {
+        "edges": 1,
+        "fallback_targets": 0,
+        "origin": {
+          "nodes": 130,
+          "store_dynamic_address": 8,
+          "literal_update_roots": 1
+        },
+        "residual": {
+          "nodes": 42,
+          "store_literal_address": 8,
+          "literal_update_roots": 85
+        }
+      },
+      "22": {
+        "edges": 1,
+        "fallback_targets": 0,
+        "origin": {
+          "nodes": 99,
+          "literal_update_roots": 1
+        },
+        "residual": {
+          "nodes": 24,
+          "literal_update_roots": 85
+        }
+      },
+      "23": {
+        "edges": 1,
+        "fallback_targets": 0,
+        "origin": {
+          "nodes": 95,
+          "literal_update_roots": 1
+        },
+        "residual": {
+          "nodes": 23,
+          "literal_update_roots": 85
+        }
+      },
+      "24": {
+        "edges": 1,
+        "fallback_targets": 0,
+        "origin": {
+          "nodes": 124,
+          "literal_update_roots": 1
+        },
+        "residual": {
+          "nodes": 23,
+          "literal_update_roots": 87
+        }
+      },
+      "25": {
+        "edges": 1,
+        "fallback_targets": 0,
+        "origin": {
+          "nodes": 128,
+          "select_dynamic_address": 8,
+          "literal_update_roots": 1
+        },
+        "residual": {
+          "nodes": 45,
+          "select_literal_address": 8,
+          "literal_update_roots": 87
+        }
+      },
+      "26": {
+        "edges": 1,
+        "fallback_targets": 0,
+        "origin": {
+          "nodes": 130,
+          "store_dynamic_address": 8,
+          "literal_update_roots": 1
+        },
+        "residual": {
+          "nodes": 47,
+          "store_literal_address": 8,
+          "literal_update_roots": 87
+        }
+      },
+      "27": {
+        "edges": 1,
+        "fallback_targets": 0,
+        "origin": {
+          "nodes": 92,
+          "literal_update_roots": 8
+        },
+        "residual": {
+          "nodes": 22,
+          "literal_update_roots": 88
+        }
+      },
+      "28": {
+        "edges": 1,
+        "fallback_targets": 0,
+        "origin": {
+          "nodes": 130,
+          "store_dynamic_address": 8,
+          "literal_update_roots": 1
+        },
+        "residual": {
+          "nodes": 39,
+          "store_literal_address": 8,
+          "literal_update_roots": 88
+        }
+      },
+      "29": {
+        "edges": 1,
+        "fallback_targets": 0,
+        "origin": {
+          "nodes": 165,
+          "store_dynamic_address": 16,
+          "literal_update_roots": 1
+        },
+        "residual": {
+          "nodes": 54,
+          "store_literal_address": 16,
+          "literal_update_roots": 88
+        }
+      },
+      "30": {
+        "edges": 1,
+        "fallback_targets": 0,
+        "origin": {
+          "nodes": 112,
+          "literal_update_roots": 4
+        },
+        "residual": {
+          "nodes": 41,
+          "literal_update_roots": 85
+        }
+      },
+      "31": {
+        "edges": 2,
+        "fallback_targets": 0,
+        "origin": {
+          "nodes": 223,
+          "literal_update_roots": 2
+        },
+        "residual": {
+          "nodes": 75,
+          "literal_update_roots": 170
+        }
+      },
+      "32": {
+        "edges": 1,
+        "fallback_targets": 1,
+        "origin": {
+          "nodes": 103,
+          "store_dynamic_address": 1,
+          "literal_update_roots": 1
+        },
+        "residual": {
+          "nodes": 26,
+          "store_literal_address": 1,
+          "literal_update_roots": 85
+        }
+      },
+      "33": {
+        "edges": 1,
+        "fallback_targets": 1,
+        "origin": {
+          "nodes": 103,
+          "store_dynamic_address": 1,
+          "literal_update_roots": 1
+        },
+        "residual": {
+          "nodes": 26,
+          "store_literal_address": 1,
+          "literal_update_roots": 85
+        }
+      }
+    },
+    "note": "paired per-edge DAG counts; residual includes tag guard/update"
+  },
+  {
+    "file": "trials/fild/Candidate/Utem/evidence/prepared-32.jsonl",
+    "budget": 32,
+    "profile": "prepared",
+    "contexts": {
+      "0": {
+        "edges": 706,
+        "fallback_targets": 706,
+        "origin": {
+          "nodes": 79902,
+          "literal_update_roots": 1487,
+          "select_dynamic_address": 654,
+          "store_dynamic_address": 551
+        },
+        "residual": {
+          "nodes": 82891,
+          "literal_update_roots": 2193,
+          "select_dynamic_address": 654,
+          "store_dynamic_address": 551
+        }
+      },
+      "1": {
+        "edges": 1,
+        "fallback_targets": 0,
+        "origin": {
+          "nodes": 130,
+          "store_dynamic_address": 8,
+          "literal_update_roots": 1
+        },
+        "residual": {
+          "nodes": 33,
+          "store_literal_address": 8,
+          "literal_update_roots": 90
+        }
+      },
+      "2": {
+        "edges": 1,
+        "fallback_targets": 0,
+        "origin": {
+          "nodes": 95,
+          "literal_update_roots": 1
+        },
+        "residual": {
+          "nodes": 17,
+          "literal_update_roots": 90
+        }
+      },
+      "3": {
+        "edges": 1,
+        "fallback_targets": 0,
+        "origin": {
+          "nodes": 130,
+          "store_dynamic_address": 8,
+          "literal_update_roots": 1
+        },
+        "residual": {
+          "nodes": 34,
+          "store_literal_address": 8,
+          "literal_update_roots": 90
+        }
+      },
+      "4": {
+        "edges": 1,
+        "fallback_targets": 0,
+        "origin": {
+          "nodes": 130,
+          "store_dynamic_address": 8,
+          "literal_update_roots": 1
+        },
+        "residual": {
+          "nodes": 34,
+          "store_literal_address": 8,
+          "literal_update_roots": 90
+        }
+      },
+      "5": {
+        "edges": 1,
+        "fallback_targets": 0,
+        "origin": {
+          "nodes": 130,
+          "store_dynamic_address": 8,
+          "literal_update_roots": 1
+        },
+        "residual": {
+          "nodes": 34,
+          "store_literal_address": 8,
+          "literal_update_roots": 90
+        }
+      },
+      "6": {
+        "edges": 1,
+        "fallback_targets": 0,
+        "origin": {
+          "nodes": 130,
+          "store_dynamic_address": 8,
+          "literal_update_roots": 1
+        },
+        "residual": {
+          "nodes": 34,
+          "store_literal_address": 8,
+          "literal_update_roots": 90
+        }
+      },
+      "7": {
+        "edges": 1,
+        "fallback_targets": 0,
+        "origin": {
+          "nodes": 130,
+          "store_dynamic_address": 8,
+          "literal_update_roots": 1
+        },
+        "residual": {
+          "nodes": 34,
+          "store_literal_address": 8,
+          "literal_update_roots": 90
+        }
+      },
+      "8": {
+        "edges": 1,
+        "fallback_targets": 0,
+        "origin": {
+          "nodes": 95,
+          "literal_update_roots": 1
+        },
+        "residual": {
+          "nodes": 18,
+          "literal_update_roots": 90
+        }
+      },
+      "9": {
+        "edges": 1,
+        "fallback_targets": 0,
+        "origin": {
+          "nodes": 124,
+          "literal_update_roots": 1
+        },
+        "residual": {
+          "nodes": 18,
+          "literal_update_roots": 90
+        }
+      },
+      "10": {
+        "edges": 1,
+        "fallback_targets": 0,
+        "origin": {
+          "nodes": 101,
+          "select_dynamic_address": 1,
+          "literal_update_roots": 1
+        },
+        "residual": {
+          "nodes": 21,
+          "select_literal_address": 1,
+          "literal_update_roots": 89
+        }
+      },
+      "11": {
+        "edges": 1,
+        "fallback_targets": 0,
+        "origin": {
+          "nodes": 97,
+          "literal_update_roots": 1
+        },
+        "residual": {
+          "nodes": 21,
+          "literal_update_roots": 88
+        }
+      },
+      "12": {
+        "edges": 1,
+        "fallback_targets": 0,
+        "origin": {
+          "nodes": 112,
+          "literal_update_roots": 4
+        },
+        "residual": {
+          "nodes": 40,
+          "literal_update_roots": 85
+        }
+      },
+      "13": {
+        "edges": 1,
+        "fallback_targets": 0,
+        "origin": {
+          "nodes": 103,
+          "store_dynamic_address": 1,
+          "literal_update_roots": 1
+        },
+        "residual": {
+          "nodes": 27,
+          "store_literal_address": 1,
+          "literal_update_roots": 85
+        }
+      },
+      "14": {
+        "edges": 1,
+        "fallback_targets": 0,
+        "origin": {
+          "nodes": 113,
+          "select_dynamic_address": 4,
+          "literal_update_roots": 1
+        },
+        "residual": {
+          "nodes": 34,
+          "select_literal_address": 4,
+          "literal_update_roots": 85
+        }
+      },
+      "15": {
+        "edges": 1,
+        "fallback_targets": 0,
+        "origin": {
+          "nodes": 95,
+          "literal_update_roots": 1
+        },
+        "residual": {
+          "nodes": 23,
+          "literal_update_roots": 84
+        }
+      },
+      "16": {
+        "edges": 1,
+        "fallback_targets": 0,
+        "origin": {
+          "nodes": 97,
+          "literal_update_roots": 1
+        },
+        "residual": {
+          "nodes": 24,
+          "literal_update_roots": 85
+        }
+      },
+      "17": {
+        "edges": 1,
+        "fallback_targets": 0,
+        "origin": {
+          "nodes": 126,
+          "literal_update_roots": 2
+        },
+        "residual": {
+          "nodes": 56,
+          "literal_update_roots": 83
+        }
+      },
+      "18": {
+        "edges": 1,
+        "fallback_targets": 0,
+        "origin": {
+          "nodes": 99,
+          "literal_update_roots": 1
+        },
+        "residual": {
+          "nodes": 30,
+          "literal_update_roots": 82
+        }
+      },
+      "19": {
+        "edges": 1,
+        "fallback_targets": 0,
+        "origin": {
+          "nodes": 104,
+          "literal_update_roots": 5
+        },
+        "residual": {
+          "nodes": 35,
+          "literal_update_roots": 85
+        }
+      },
+      "20": {
+        "edges": 1,
+        "fallback_targets": 0,
+        "origin": {
+          "nodes": 131,
+          "store_dynamic_address": 8,
+          "literal_update_roots": 1
+        },
+        "residual": {
+          "nodes": 43,
+          "store_literal_address": 8,
+          "literal_update_roots": 85
+        }
+      },
+      "21": {
+        "edges": 1,
+        "fallback_targets": 0,
+        "origin": {
+          "nodes": 130,
+          "store_dynamic_address": 8,
+          "literal_update_roots": 1
+        },
+        "residual": {
+          "nodes": 42,
+          "store_literal_address": 8,
+          "literal_update_roots": 85
+        }
+      },
+      "22": {
+        "edges": 1,
+        "fallback_targets": 0,
+        "origin": {
+          "nodes": 99,
+          "literal_update_roots": 1
+        },
+        "residual": {
+          "nodes": 24,
+          "literal_update_roots": 85
+        }
+      },
+      "23": {
+        "edges": 1,
+        "fallback_targets": 0,
+        "origin": {
+          "nodes": 95,
+          "literal_update_roots": 1
+        },
+        "residual": {
+          "nodes": 23,
+          "literal_update_roots": 85
+        }
+      },
+      "24": {
+        "edges": 1,
+        "fallback_targets": 0,
+        "origin": {
+          "nodes": 124,
+          "literal_update_roots": 1
+        },
+        "residual": {
+          "nodes": 23,
+          "literal_update_roots": 87
+        }
+      },
+      "25": {
+        "edges": 1,
+        "fallback_targets": 0,
+        "origin": {
+          "nodes": 128,
+          "select_dynamic_address": 8,
+          "literal_update_roots": 1
+        },
+        "residual": {
+          "nodes": 45,
+          "select_literal_address": 8,
+          "literal_update_roots": 87
+        }
+      },
+      "26": {
+        "edges": 1,
+        "fallback_targets": 0,
+        "origin": {
+          "nodes": 130,
+          "store_dynamic_address": 8,
+          "literal_update_roots": 1
+        },
+        "residual": {
+          "nodes": 47,
+          "store_literal_address": 8,
+          "literal_update_roots": 87
+        }
+      },
+      "27": {
+        "edges": 1,
+        "fallback_targets": 0,
+        "origin": {
+          "nodes": 92,
+          "literal_update_roots": 8
+        },
+        "residual": {
+          "nodes": 22,
+          "literal_update_roots": 88
+        }
+      },
+      "28": {
+        "edges": 1,
+        "fallback_targets": 0,
+        "origin": {
+          "nodes": 130,
+          "store_dynamic_address": 8,
+          "literal_update_roots": 1
+        },
+        "residual": {
+          "nodes": 39,
+          "store_literal_address": 8,
+          "literal_update_roots": 88
+        }
+      },
+      "29": {
+        "edges": 1,
+        "fallback_targets": 0,
+        "origin": {
+          "nodes": 165,
+          "store_dynamic_address": 16,
+          "literal_update_roots": 1
+        },
+        "residual": {
+          "nodes": 54,
+          "store_literal_address": 16,
+          "literal_update_roots": 88
+        }
+      },
+      "30": {
+        "edges": 1,
+        "fallback_targets": 0,
+        "origin": {
+          "nodes": 112,
+          "literal_update_roots": 4
+        },
+        "residual": {
+          "nodes": 41,
+          "literal_update_roots": 85
+        }
+      },
+      "31": {
+        "edges": 2,
+        "fallback_targets": 0,
+        "origin": {
+          "nodes": 223,
+          "literal_update_roots": 2
+        },
+        "residual": {
+          "nodes": 75,
+          "literal_update_roots": 170
+        }
+      },
+      "32": {
+        "edges": 1,
+        "fallback_targets": 1,
+        "origin": {
+          "nodes": 103,
+          "store_dynamic_address": 1,
+          "literal_update_roots": 1
+        },
+        "residual": {
+          "nodes": 26,
+          "store_literal_address": 1,
+          "literal_update_roots": 85
+        }
+      },
+      "33": {
+        "edges": 1,
+        "fallback_targets": 1,
+        "origin": {
+          "nodes": 103,
+          "store_dynamic_address": 1,
+          "literal_update_roots": 1
+        },
+        "residual": {
+          "nodes": 26,
+          "store_literal_address": 1,
+          "literal_update_roots": 85
+        }
+      }
+    },
+    "note": "paired per-edge DAG counts; residual includes tag guard/update"
+  }
+]
