@@ -5,10 +5,22 @@ See Fsoa/TransitionMapping.lean for the relation and trials/fild/README.md for t
 
 ## Checking the source
 
-Run `nix develop --command lake build Fsoa` with Git access to the pinned dependencies.
-For the fixed-input trial use `nix develop --command bash trials/fild/check.sh`.
-The Bazel target `//:Fsoa.Compiler` requires a compatible IFRL and AYXG supplied by the suite root.
-The Lake and suite dependency graphs differ. See the known gaps below.
+The root Lake package needs a compatible AYXG revision before the following
+commands can succeed. The current pin lacks `Ayxg.WeakBisimulation`.
+Once the dependencies are aligned, run these from the repository root with
+Git access to the dependencies.
+
+```sh
+nix develop --no-write-lock-file --command lake build Fsoa
+nix develop --no-write-lock-file --command bash trials/fild/check.sh --contract-only
+```
+
+The second command checks the fixed contract. The [candidate](trials/fild/Candidate.lean)
+is a starter with no submission, so the full trial checker is expected to fail.
+See the [trial instructions](trials/fild/README.md) for the proof obligation.
+
+The Bazel target `//:Fsoa.Compiler` requires compatible IFRL and AYXG versions
+supplied by the suite root. Its dependency graph differs from Lake's.
 
 The FILD Lean models are materialized from extracted QEMU reference data.
 The original JSON, raw benchmark traces and run logs are omitted. Historical
@@ -32,6 +44,8 @@ independent licensing claim for that material. See [the scoped source notices](T
 ## Known gaps
 
 The empty-request branch of Fsoa.Compiler.compile still uses `sorry`.
-Fsoa/TransitionMapping.lean imports Ayxg.WeakBisimulation, which is absent
-from the current Lake pin. The Lake commands above require an updated
-compatible pin. A successful Bazel query does not establish proof completion.
+The root Lake and Nix files pin AYXG at `324752a`. The [nested UTEM
+experiment](trials/fild/Candidate/Utem/README.md) pins `7f93f63`. Both AYXG
+revisions specify Lean 4.34.0, while both FSOA packages specify Lean 4.36.0.
+Neither revision provides the module imported by `Fsoa/TransitionMapping.lean`.
+A successful Bazel query does not establish proof completion.
