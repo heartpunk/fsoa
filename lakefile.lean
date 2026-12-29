@@ -1,7 +1,7 @@
 import Lake
 open Lake DSL
 package fsoa
-require ayxg from git "https://github.com/heartpunk/ayxg.git" @ "324752afe80b05d7fd8854834725cf5ee360f173"
+require ayxg from git "https://github.com/heartpunk/ayxg.git" @ "c03dd2131f33d550095a13de626ec5b3369d9efa"
 @[default_target]
 lean_lib Fsoa where
   globs := #[`Fsoa.*]
