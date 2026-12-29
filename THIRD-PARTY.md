@@ -24,19 +24,63 @@ models and supporting data. The source modules were recorded on
 - Source0000000000838810.lean
 - Source00000000008388c0.lean
 
-Source.lean assembles the models. Binding.lean (initialMemory) retains two
-compiled dispatch tables. GuestRepresentative/Static.lean describes how
-the fixture preserves these bytes. The reference extractor identifies
-parts64_uncanon_normal and parts128_uncanon_normal, associated with QEMU
-SoftFloat. The QEMU notices for this component are reproduced separately
-below, including John R. Hauser's SoftFloat Release 2a terms, the BSD
-terms credited to Fabrice Bellard, and GPL version 2 or later for the
-portions so identified by upstream. The original project grant does not
-replace those terms. The extraction does not establish a one-to-one
-source license assignment for individual compiled bytes.
+[Source.lean](Fsoa/Fild/Source.lean) assembles these models. The executable
+digest above is the expected input recorded in the extractor. The original
+binary and extraction JSON are absent from this snapshot.
 
-Source tree: [QEMU v11.1.2](https://github.com/qemu/qemu/tree/v11.1.2).
-The source headers below include the warranty disclaimers.
+## Compiled FILD tables
+
+**These tables are derived from QEMU's modified SoftFloat implementation,
+which in turn derives from John R. Hauser's SoftFloat Release 2a.** The Lean
+fixture represents the compiled table data as address and byte pairs.
+
+The [reference extractor](Fsoa/Fild/tools/extract_reference.py#L34-L41)
+reads eight four-byte entries from each table. Its [two helper names](Fsoa/Fild/tools/extract_reference.py#L52)
+and the corresponding model constants identify the following ranges. Each
+SHA-256 covers only the 32 byte values in ascending fixture address order.
+
+| Model and helper | Inclusive fixture addresses | SHA-256 |
+| --- | --- | --- |
+| [`parts64_uncanon_normal`](Fsoa/Fild/Source00000000003a6340.lean#L442) | `0xfada54–0xfada73` | `66497d4a9390010445e80df5db74c178793ffb257a9abb077db90ff7990ab581` |
+| [`parts128_uncanon_normal.constprop.0`](Fsoa/Fild/Source00000000003a8ee0.lean#L301) | `0xfadacc–0xfadaeb` | `1737b5af1ef8e83920bd438a17ebf622f922d0c96902e2a8752ddc4858385a00` |
+
+[`initialMemory`](Fsoa/Fild/Binding.lean#L171-L234) and
+[`staticBytes`](Fsoa/Fild/GuestPreparation.lean#L13-L282) agree on all 269
+fixed address and byte pairs. The tables account for 64 bytes. The remaining
+205 comprise three NUL-terminated function names (77 bytes), a separate
+120-byte data block and an eight-byte return slot.
+[`cpuImage_static`](Fsoa/Fild/GuestRepresentative/Static.lean#L24-L36)
+states how the representative preserves the fixture. These checks establish
+internal agreement. They do not reproduce the original binary extraction.
+
+### Upstream source and terms
+
+[QEMU v11.1.2](https://github.com/qemu/qemu/tree/4fc49f46dc95d4a27de2509e7fceb2931e91faeb)
+defines [`partsN(uncanon_normal)`](https://github.com/qemu/qemu/blob/4fc49f46dc95d4a27de2509e7fceb2931e91faeb/fpu/softfloat-parts.c.inc#L294-L308)
+and [instantiates it for 128 and 64 bits](https://github.com/qemu/qemu/blob/4fc49f46dc95d4a27de2509e7fceb2931e91faeb/fpu/softfloat.c#L1286-L1308).
+The [x86 FILD helpers](https://github.com/qemu/qemu/blob/4fc49f46dc95d4a27de2509e7fceb2931e91faeb/target/i386/tcg/fpu_helper.c#L313-L336)
+call [integer conversions](https://github.com/qemu/qemu/blob/4fc49f46dc95d4a27de2509e7fceb2931e91faeb/fpu/softfloat.c#L3849-L3860)
+that use [`floatx80_round_pack_canonical`](https://github.com/qemu/qemu/blob/4fc49f46dc95d4a27de2509e7fceb2931e91faeb/fpu/softfloat.c#L1538-L1559).
+That function selects between the two helpers. The source establishes the
+connection to SoftFloat. It does not identify the license of an individual
+compiler-generated table entry.
+
+[QEMU's licensing note](https://github.com/qemu/qemu/blob/4fc49f46dc95d4a27de2509e7fceb2931e91faeb/LICENSE#L6-L15)
+distinguishes GPL version 2 for the emulator as a whole from its file-specific
+terms. FSOA's GPL-3.0-or-later grant covers original project work. The
+upstream notices below remain in force for the respective derived material.
+
+- The three x86 helper files cited above specify
+  [LGPL-2.1-or-later](LICENSES/LGPL-2.1-or-later.txt).
+- QEMU's SoftFloat headers identify portions under John R. Hauser's
+  SoftFloat Release 2a terms, Fabrice Bellard's three-clause BSD terms and
+  [GPL-2.0-or-later](LICENSES/GPL-2.0-or-later.txt). Each applies to the
+  portions so identified. The notices in `softfloat.c` and
+  `softfloat-parts.c.inc` specify SoftFloat-2a for contributions after
+  December 1, 2014 unless otherwise indicated.
+
+The source notices below include the original attribution, redistribution
+conditions and warranty disclaimers.
 
 ## target/i386/tcg/cc_helper.c
 
