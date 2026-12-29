@@ -54,8 +54,9 @@ def main (args : List String) : IO Unit := do
     let file ← IO.FS.Handle.mk (System.FilePath.mk path) .write
     file.putStrLn (Json.mkObj [
       ("kind", toJson "metadata"), ("schema", toJson "fild-utem-residual-v1"),
-      ("utem_commit", toJson "330bd77b22551827454c900862dab3b3501fb06a"),
-      ("fsoa_commit", toJson "99da65855170f946ac7d136e6d8b3b727d7df4c7"),
+      -- The loaded modules may differ from a pinned revision or checkout HEAD.
+      ("utem_commit", toJson "unknown"),
+      ("fsoa_commit", toJson "unknown"),
       ("profile", toJson profile), ("budget", toJson budget), ("state", declarations (ResidualCtx budget Fsoa.Fild.SourceData.Host)),
       ("source_state", declarations Fsoa.Fild.SourceData.Host),
       ("input", declarations Remaining),
