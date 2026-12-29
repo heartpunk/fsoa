@@ -53,6 +53,15 @@ fixed address and byte pairs. The tables account for 64 bytes. The remaining
 states how the representative preserves the fixture. These checks establish
 internal agreement. They do not reproduce the original binary extraction.
 
+The [120-byte block](Fsoa/Fild/Source00000000003afd30.lean#L428) at
+`0xfae800–0xfae877` matches three little-endian, 40-byte
+[`FloatFmt` records](https://github.com/qemu/qemu/blob/4fc49f46dc95d4a27de2509e7fceb2931e91faeb/include/fpu/softfloat-parts.h#L47-L58)
+for [`floatx80_params`](https://github.com/qemu/qemu/blob/4fc49f46dc95d4a27de2509e7fceb2931e91faeb/fpu/softfloat.c#L520-L533).
+Its fraction sizes are 63, 52 and 23 in QEMU's
+[precision order](https://github.com/qemu/qemu/blob/4fc49f46dc95d4a27de2509e7fceb2931e91faeb/include/fpu/softfloat-types.h#L189-L193).
+This is a comparison of values and layout. The extractor above identifies
+only the two dispatch tables.
+
 ### Upstream source and terms
 
 [QEMU v11.1.2](https://github.com/qemu/qemu/tree/4fc49f46dc95d4a27de2509e7fceb2931e91faeb)
@@ -75,8 +84,8 @@ upstream notices below remain in force for the respective derived material.
 - QEMU's SoftFloat headers identify portions under John R. Hauser's
   SoftFloat Release 2a terms, Fabrice Bellard's three-clause BSD terms and
   [GPL-2.0-or-later](LICENSES/GPL-2.0-or-later.txt). Each applies to the
-  portions so identified. The notices in `softfloat.c` and
-  `softfloat-parts.c.inc` specify SoftFloat-2a for contributions after
+  portions so identified. The notices in `softfloat.c`, `softfloat-parts.c.inc`
+  and `softfloat-parts.h` specify SoftFloat-2a for contributions after
   December 1, 2014 unless otherwise indicated.
 
 The source notices below include the original attribution, redistribution
@@ -337,5 +346,26 @@ this code that are retained.
 
 /* Portions of this work are licensed under the terms of the GNU GPL,
  * version 2 or later. See the COPYING file in the top-level directory.
+ */
+```
+
+## include/fpu/softfloat-parts.h
+
+```text
+/*
+ * Floating point intermediate representation
+ *
+ * The code in this source file is derived from release 2a of the SoftFloat
+ * IEC/IEEE Floating-point Arithmetic Package. Those parts of the code (and
+ * some later contributions) are provided under that license, as detailed below.
+ * It has subsequently been modified by contributors to the QEMU Project,
+ * so some portions are provided under:
+ *  the SoftFloat-2a license
+ *  the BSD license
+ *  GPL-v2-or-later
+ *
+ * Any future contributions to this file after December 1st 2014 will be
+ * taken to be licensed under the Softfloat-2a license unless specifically
+ * indicated otherwise.
  */
 ```
