@@ -1,7 +1,7 @@
 {
   description = "FSOA FILD state mapping contracts";
 
-  inputs.ayxg.url = "github:heartpunk/ayxg/7ccb93217f972c4c59b5929ded85b0312d9e4d87";
+  inputs.ayxg.url = "github:heartpunk/ayxg/ba92bb3094390fce6b3d361d86d98f955d377463";
   inputs.nixpkgs.follows = "ayxg/nixpkgs";
   inputs.lean4-nix.follows = "ayxg/ifrl/lean4-nix";
 
