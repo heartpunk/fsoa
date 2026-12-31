@@ -12,6 +12,7 @@ lean_module(
     visibility = ["//visibility:public"],
     deps = [
         ":Fsoa.SymbolicRelation",
+        "@myvu//:Myvu.Monitor",
         ":Fsoa.Compiler.Construction",
         ":Fsoa.TransitionMapping",
         "@ayxg//Ayxg/LTS/QfAbv:Region",
@@ -59,9 +60,7 @@ lean_module(
     transitive_imports = True,
     worker = True,
     visibility = ["//visibility:public"],
-    deps = [
-        "@ayxg//Ayxg/QfAbv:Subst",
-    ],
+    deps = ["@oqqo//:Oqqo.Constraints"],
 )
 
 lean_module(
@@ -74,10 +73,7 @@ lean_module(
     transitive_imports = True,
     worker = True,
     visibility = ["//visibility:public"],
-    deps = [
-        ":Fsoa.Mapping",
-        "@ayxg//Ayxg/QfAbv:Subst",
-    ],
+    deps = [":Fsoa.Mapping", "@ayxg//Ayxg/QfAbv:EnvProduct"],
 )
 
 lean_module(
@@ -333,9 +329,7 @@ lean_module(
     transitive_imports = True,
     worker = True,
     visibility = ["//visibility:public"],
-    deps = [
-        ":Fsoa.Constraints",
-    ],
+    deps = [":Fsoa.Constraints", "@oqqo//:Oqqo.Mapping"],
 )
 
 lean_module(
@@ -361,9 +355,7 @@ lean_module(
     transitive_imports = True,
     worker = True,
     visibility = ["//visibility:public"],
-    deps = [
-        ":Fsoa.EnvProduct",
-    ],
+    deps = [":Fsoa.EnvProduct", "@oqqo//:Oqqo.Pullback", "@ayxg//Ayxg/QfAbv:SymbolicView"],
 )
 
 lean_module(
